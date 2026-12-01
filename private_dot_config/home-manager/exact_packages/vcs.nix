@@ -7,6 +7,7 @@ with pkgs; [
   dvc
   gh
   git
+  gitea-cli
   gitui
   lazygit
   lefthook
