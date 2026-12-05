@@ -60,6 +60,13 @@
       "![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?logo=ubuntu&labelColor=${1:gray}&logoColor=${2:white})"
     ]
   },
+  "Shields.io Alpine Linux": {
+    "prefix": "md-shields-alpinelinux",
+    "description": ["Insert a Alpine Linux badge from Shields.io."],
+    "body": [
+      "![Alpine Linux](https://img.shields.io/badge/Alpine%20Linux-0D597F?logo=alpinelinux&labelColor=${1:gray}&logoColor=${2:white})"
+    ]
+  },
   "Shields.io Debian": {
     "prefix": "md-shields-debian",
     "description": ["Insert a Debian badge from Shields.io."],
@@ -100,6 +107,34 @@
     "description": ["Insert a Gitea badge from Shields.io."],
     "body": [
       "![Gitea](https://img.shields.io/badge/Gitea-609926?logo=gitea&labelColor=${1:gray}&logoColor=${2:white})"
+    ]
+  },
+  "Shields.io Renovate": {
+    "prefix": "md-shields-renovate",
+    "description": ["Insert a Renovate badge from Shields.io."],
+    "body": [
+      "![Renovate](https://img.shields.io/badge/Renovate-308BE3?logo=renovate&labelColor=${1:gray}&logoColor=${2:white})"
+    ]
+  },
+  "Shields.io Trivy": {
+    "prefix": "md-shields-trivy",
+    "description": ["Insert a Trivy badge from Shields.io."],
+    "body": [
+      "![Trivy](https://img.shields.io/badge/Trivy-1904DA?logo=trivy&labelColor=${1:gray}&logoColor=${2:white})"
+    ]
+  },
+  "Shields.io Iconify": {
+    "prefix": "md-shields-iconify",
+    "description": ["Insert a Iconify badge from Shields.io."],
+    "body": [
+      "![Iconify](https://img.shields.io/badge/Iconify-026C9C?logo=iconify&labelColor=${1:gray}&logoColor=${2:white})"
+    ]
+  },
+  "Shields.io DVC": {
+    "prefix": "md-shields-dvc",
+    "description": ["Insert a DVC badge from Shields.io."],
+    "body": [
+      "![DVC](https://img.shields.io/badge/DVC-13ADC7?logo=iconify&labelColor=${1:gray}&logoColor=${2:white})"
     ]
   },
   "Shields.io Docker": {
@@ -291,6 +326,20 @@
       "![Biome](https://img.shields.io/badge/Biome-60A5FA?logo=biome&labelColor=${1:gray}&logoColor=${2:white})"
     ]
   },
+  "Shields.io Oxc": {
+    "prefix": "md-shields-oxc",
+    "description": ["Insert a Oxc badge from Shields.io."],
+    "body": [
+      "![Oxc](https://img.shields.io/badge/Oxc-00F7F1?logo=oxc&labelColor=${1:gray}&logoColor=${2:white})"
+    ]
+  },
+  "Shields.io VitePress": {
+    "prefix": "md-shields-vitepress",
+    "description": ["Insert a VitePress badge from Shields.io."],
+    "body": [
+      "![VitePress](https://img.shields.io/badge/VitePress-5C73E7?logo=vitepress&labelColor=${1:gray}&logoColor=${2:white})"
+    ]
+  },
   "Shields.io uv": {
     "prefix": "md-shields-uv",
     "description": ["Insert a uv badge from Shields.io."],
@@ -303,6 +352,20 @@
     "description": ["Insert a Ruff badge from Shields.io."],
     "body": [
       "![Ruff](https://img.shields.io/badge/Ruff-D7FF64?logo=ruff&labelColor=${1:gray}&logoColor=${2:white})"
+    ]
+  },
+  "Shields.io ty": {
+    "prefix": "md-shields-ty",
+    "description": ["Insert a ty badge from Shields.io."],
+    "body": [
+      "![ty](https://img.shields.io/badge/ty-46BbE1?logo=ty&labelColor=${1:gray}&logoColor=${2:white})"
+    ]
+  },
+  "Shields.io Typer": {
+    "prefix": "md-shields-typer",
+    "description": ["Insert a Typer badge from Shields.io."],
+    "body": [
+      "![Typer](https://img.shields.io/badge/typer-000000?logo=typer&labelColor=${1:gray}&logoColor=${2:white})"
     ]
   },
   "Shields.io Pytest": {
@@ -331,6 +394,13 @@
     "description": ["Insert a LangChain badge from Shields.io."],
     "body": [
       "![LangChain](https://img.shields.io/badge/LangChain-7FC8FF?logo=langchain&labelColor=${1:gray}&logoColor=${2:white})"
+    ]
+  },
+  "Shields.io Zensical": {
+    "prefix": "md-shields-zensical",
+    "description": ["Insert a Zensical badge from Shields.io."],
+    "body": [
+      "![Zensical](https://img.shields.io/badge/Zensical-FFA656?logo=zensical&labelColor=${1:gray}&logoColor=${2:white})"
     ]
   },
   "Shields.io Tmux": {
