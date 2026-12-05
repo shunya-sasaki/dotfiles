@@ -9,22 +9,17 @@ with pkgs; [
   fd
   file
   fzf
-  gcc
   gnupg
   herdr
   hyperfine
   imagemagick
   jq
-  lazydocker
   libsecret
-  mdbook
-  mdbook-mermaid
   neovim
   poppler
   powershell
   procs
   ripgrep
-  rustlings
   starship
   tldr
   tmux
