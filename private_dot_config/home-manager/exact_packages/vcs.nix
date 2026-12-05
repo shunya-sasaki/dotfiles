@@ -9,7 +9,7 @@ with pkgs; [
   git
   gitea-cli
   gitui
+  glab
   lazygit
   lefthook
-  tea
 ]
