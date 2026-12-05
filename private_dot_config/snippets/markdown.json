@@ -873,12 +873,12 @@
   "Mermaid architecture group": {
     "prefix": "mmd-architecture-group",
     "description": "Group in Mermaid architecture diagram",
-    "body": ["group ${1:val}(${2:iconClass}:${3:iconName})[${4:label}]"]
+    "body": ["group ${1:val}(${2:iconClass}:${3:iconName})[\"${4:label}\"]"]
   },
   "Mermaid architecture service": {
     "prefix": "mmd-architecture-service",
     "description": "Service in Mermaid architecture diagram",
-    "body": ["service ${1:val}(${2:iconClass}:${3:iconName})[${4:label}]"]
+    "body": ["service ${1:val}(${2:iconClass}:${3:iconName})[\"${4:label}]\"]"
   },
   "Mermaid architecture service in group": {
     "prefix": "mmd-architecture-service-in-group",
