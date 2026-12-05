@@ -2,6 +2,15 @@
 
 let
   profile = "{{- includeTemplate `profile` . -}}";
+  load = name: import ./packages/${name}.nix { inherit pkgs; };
+  loadAll = names: pkgs.lib.concatMap load names;
+  packagesByProfile = {
+    home =
+      loadAll [ "cli" "vcs" "lang" "lsp" "public-ai" "local-ai" "container" "gui" "fun" ]
+      ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isDarwin (load "mac");
+    raspberrypi = loadAll [ "cli" "vcs" ];
+    default = loadAll [ "cli" "vcs" "lang" "lsp" "local-ai" "fun" ];
+  };
 in
 {
   fonts.fontconfig.enable = true;
@@ -9,25 +18,6 @@ in
   home.username = "{{ .chezmoi.username }}";
   home.homeDirectory = "{{ .chezmoi.homeDir }}";
   home.stateVersion = "25.11";
-  home.packages =
-    (if profile == "home" then
-      (import ./packages/cli.nix { inherit pkgs; })
-      ++ import ./packages/vcs.nix { inherit pkgs; }
-      ++ import ./packages/lang.nix { inherit pkgs; }
-      ++ import ./packages/lsp.nix { inherit pkgs; }
-      ++ import ./packages/public-ai.nix { inherit pkgs; }
-      ++ import ./packages/local-ai.nix { inherit pkgs; }
-      ++ import ./packages/container.nix { inherit pkgs; }
-      ++ import ./packages/gui.nix { inherit pkgs; }
-      ++ import ./packages/fun.nix { inherit pkgs; }
-      ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isDarwin
-        (import ./packages/mac.nix { inherit pkgs; })
-    else
-      (import ./packages/cli.nix { inherit pkgs; })
-      ++ import ./packages/vcs.nix { inherit pkgs; }
-      ++ import ./packages/lang.nix { inherit pkgs; }
-      ++ import ./packages/lsp.nix { inherit pkgs; }
-      ++ import ./packages/local-ai.nix { inherit pkgs; }
-      ++ import ./packages/fun.nix { inherit pkgs; });
+  home.packages = packagesByProfile.${profile} or packagesByProfile.default;
   programs = import ./programs.nix { inherit pkgs; };
 }
