@@ -1,0 +1,4 @@
+{{- if (or (eq .chezmoi.os "linux") (eq .chezmoi.os "darwin")) -}}
+#!/bin/sh
+cd $HOME/.config/snippets && python3 generate.py
+{{- end -}}

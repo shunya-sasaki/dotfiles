@@ -1,0 +1,9 @@
+{{- if eq .chezmoi.os "windows" -}}
+cd "$env:HOMEPATH\.config\snippets"
+if (Get-Command uv -ErrorAction SilentlyContinue) {
+    uv run generate.py
+} else {
+    python generate.py
+}
+{{- end -}}
+
