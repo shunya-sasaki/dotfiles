@@ -1,0 +1,76 @@
+{
+  "Mermaid Sequence Diagram Block": {
+    "prefix": "mmd-sequence",
+    "body": ["```mermaid", "sequenceDiagram", "```"]
+  },
+  "Mermaid Sequence Participant": {
+    "prefix": "mmd-sequence-participant",
+    "body": "participant ${1:var} as ${2:name}"
+  },
+  "Mermaid Sequence Actor": {
+    "prefix": "mmd-sequence-group",
+    "body": ["box ${1:group_name}", "", "end"]
+  },
+  "Mermaid Sequence Create": {
+    "prefix": "mmd-sequence-create-participant",
+    "body": "create ${1|participant,actor|} ${2:var} as ${3:name}"
+  },
+  "Mermaid Sequence Destroy": {
+    "prefix": "mmd-sequence-create-participant",
+    "body": "create ${1:var}"
+  },
+  "Mermaid Sequence Group": {
+    "prefix": "mmd-sequence-create-participant",
+    "body": "create ${1:var}"
+  },
+  "Mermaid Sequence Message": {
+    "prefix": "mmd-sequence-message",
+    "description": "Sequence message",
+    "body": "${1:actor} ${2|->,-->,->>,-->>,<<->>,<<-->>,-x,--x,-),--)|}: ${3:message}"
+  },
+  "Mermaid Sequence Activate": {
+    "prefix": "mmd-sequence-activate",
+    "description": "Activate a pariticipant or an actor",
+    "body": "activate ${1:var}"
+  },
+  "Mermaid Sequence Deactivate": {
+    "prefix": "mmd-sequence-deactivate",
+    "description": "Deactivate a pariticipant or an actor",
+    "body": "deactivate ${1:var}"
+  },
+  "Mermaid Sequence Note": {
+    "prefix": "mmd-sequence-note",
+    "description": "Add a note to a sequence diagram",
+    "body": "Note ${1|right of,left of,over|} ${2:var}: ${3:text}"
+  },
+  "Mermaid Sequence Loop": {
+    "prefix": "mmd-sequence-loop",
+    "description": "Add a loop block to a sequence diagram",
+    "body": ["loop ${1:block_name}", "", "end"]
+  },
+  "Mermaid Sequence Alt": {
+    "prefix": "mmd-sequence-alt",
+    "description": "Add a alt block to a sequence diagram",
+    "body": ["alt ${1:block_name}", "", "else ${2:else block_name}", "", "end"]
+  },
+  "Mermaid Sequence Parallel": {
+    "prefix": "mmd-sequence-parllel",
+    "description": "Add a parallel block to a sequence diagram",
+    "body": ["par ${1:block_name}", "", "and ${2:else block_name}", "", "end"]
+  },
+  "Mermaid Sequence Critical": {
+    "prefix": "mmd-sequence-parllel",
+    "description": "Add a critical block to a sequence diagram",
+    "body": ["critical ${1:block_name}", "", "option ${2:else block_name}", "", "end"]
+  },
+  "Mermaid Sequence Break": {
+    "prefix": "mmd-sequence-parllel",
+    "description": "Add a break block to a sequence diagram",
+    "body": ["break ${1:block_name}", "", "end"]
+  },
+  "Mermaid Sequence Background Highlighting": {
+    "prefix": "mmd-sequence-parllel",
+    "description": "Hightlight flows by providing colored background rect",
+    "body": ["rect ${1:color}", "", "end"]
+  }
+}

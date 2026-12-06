@@ -1,0 +1,10 @@
+{
+  "Mermaid Swimlanes Diagram": {
+    "prefix": "mmd-swimlane",
+    "body": ["```mermaid", "swimlane-beta ${1|TD,LR|}", "```"]
+  },
+  "Mermaid Swimlanes Subgraph": {
+    "prefix": "mmd-swimlane-subgraph",
+    "body": ["subgraph ${1:ownership}[\"${2:label}\"]", "end"]
+  }
+}
