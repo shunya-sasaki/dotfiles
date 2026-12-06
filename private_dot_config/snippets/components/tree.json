@@ -1,0 +1,17 @@
+{
+  "Tree Leaf": {
+    "prefix": "tree-leaf",
+    "description": "Tree leaf glyph for directory structures",
+    "body": ["└── ${1:name}"]
+  },
+  "Tree Pipe": {
+    "prefix": "tree-pipe",
+    "description": "Vertical pipe for tree indentation",
+    "body": ["│   "]
+  },
+  "Tree Stem": {
+    "prefix": "tree-stem",
+    "description": "Tree stem glyph for branching",
+    "body": ["├── ${1:name}"]
+  }
+}
