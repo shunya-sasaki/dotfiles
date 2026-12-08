@@ -21,6 +21,7 @@ with pkgs; [
   procs
   ripgrep
   starship
+  television
   tldr
   tmux
   tree-sitter
