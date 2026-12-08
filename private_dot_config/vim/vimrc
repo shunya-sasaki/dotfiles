@@ -27,7 +27,7 @@ set wildoptions+=pum,fuzzy
 set tabstop=4
 set shiftwidth=4
 set list
-set listchars=tab:^\ \ ,extends:»,precedes:«,leadmultispace:\|\ \ \ \ 
+set listchars=tab:^\ \ ,extends:»,precedes:«,leadmultispace:\│\ \ \ \ 
 set expandtab
 " backup --------------------------------------------------------------------
 set noswapfile
