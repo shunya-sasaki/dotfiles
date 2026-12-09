@@ -22,7 +22,7 @@ def main():
     for target, names in DICT_COMPONENTS.items():
         dict_out = dict()
         for name in names:
-            with open(f"components/{name}.json", "r") as fin:
+            with open(f"components/{name}.json", "r", encoding="utf-8") as fin:
                 try:
                     dict_tmp = json.load(fin)
                 except json.decoder.JSONDecodeError as e:
@@ -34,7 +34,7 @@ def main():
                     print(e.reason)
                     raise
                 dict_out.update(dict_tmp)
-        with open(f"{target}.json", "w") as fout:
+        with open(f"{target}.json", "w", encoding="utf-8") as fout:
             json.dump(dict_out, fout, indent=2, ensure_ascii=False)
 
 
