@@ -3,6 +3,10 @@ shell=${SHELL##*/}
 if command -v starship &> /dev/null; then
     eval "$(starship init $shell)"
 fi
+# television
+if command -v tv &> /dev/null; then
+    eval "$(tv init $shell)"
+fi
 # zoxide
 if command -v zoxide &> /dev/null; then
     eval "$(zoxide init $shell)"
