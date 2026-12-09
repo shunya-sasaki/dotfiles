@@ -1,0 +1,11 @@
+[shell_integration]
+fallback_channel = "files"
+
+[shell_integration.channel_triggers]
+"dirs-root" = ["cd", "pushd"]
+"files" = ["nvim", "cat", "bat"]
+"git-branch" = ["git checkout", "git switch"]
+
+[shell_integration.keybindings]
+smart_autocomplete = "ctrl-t"
+command_history = "ctrl-r"

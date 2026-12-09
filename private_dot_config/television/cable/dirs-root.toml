@@ -1,0 +1,20 @@
+[metadata]
+name = "dirs-root"
+description = "Select directories starting from filesystem root"
+requirements = ["fd"]
+
+[source]
+[[source.command]]
+name = "Root"
+run = "fd -t d . / --one-file-system --max-depth 5 -E /proc -E /sys -E /dev"
+
+[[source.command]]
+name = "Home"
+run = 'fd -t d . "$HOME"'
+
+[[source.command]]
+name = "Root (Hidden)"
+run = "fd -t d --hidden . / --one-file-system --max-depth 5 -E /proc -E /sys -E /dev"
+
+[preview]
+command = "eza -T --color=always --icons=always '{}'"
