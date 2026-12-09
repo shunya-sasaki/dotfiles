@@ -22,9 +22,9 @@ smap <expr> <Tab>   vsnip#jumpable(1)  ? '<Plug>(vsnip-jump-next)' : '<Tab>'
 imap <expr> <S-Tab> vsnip#jumpable(-1) ? '<Plug>(vsnip-jump-prev)' : '<S-Tab>'
 smap <expr> <S-Tab> vsnip#jumpable(-1) ? '<Plug>(vsnip-jump-prev)' : '<S-Tab>'
 
-" fzf (external plugin) --------------------------------------------------------
-nnoremap <silent> <Leader>ff :Files<CR>
-nnoremap <silent> <Leader>fg :Rg<CR>
+" television (external program, via vim-floaterm) ------------------------------
+nnoremap <silent> <Leader>ff :FloatermNew --autoclose=always --opener=edit --height=0.95 --width=0.95 tv files<CR>
+nnoremap <silent> <Leader>fg :FloatermNew --autoclose=always --opener=edit --height=0.95 --width=0.95 tv text<CR>
 
 " lsp (external plugin)---------------------------------------------------------
 nnoremap <silent> gh :LspHover<CR>
