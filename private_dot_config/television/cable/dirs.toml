@@ -1,0 +1,16 @@
+[metadata]
+name = "dirs"
+description = "A channel to select from directories"
+requirements = ["fd", "eza"]
+
+[source]
+[[source.command]]
+name = "Default"
+run = "fd -t d"
+
+[[source.command]]
+name = "Hidden"
+run = "fd -t d --hidden"
+
+[preview]
+command = "eza -T -L 2 --color=always --icons=always '{}'"
