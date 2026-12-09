@@ -9,6 +9,20 @@ tv() {
         fi
         return
         ;;
+      files)
+        local selected file editor
+        local -a targets
+        targets=()
+        selected="$(command tv "$1")" || return
+        while IFS= read -r file; do
+          [ -n "$file" ] && targets+=("$file")
+        done <<< "$selected"
+        if [ "${#targets[@]}" -gt 0 ]; then
+          editor="${VISUAL:-${EDITOR:-nvim}}"
+          "$editor" -- "${targets[@]}"
+        fi
+        return
+        ;;
     esac
   fi
   command tv "$@"
