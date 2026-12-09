@@ -29,6 +29,10 @@ def main():
                     print("ERROR: ", name)
                     print(e.msg)
                     raise
+                except UnicodeDecodeError as e:
+                    print("ERROR: ", name)
+                    print(e.reason)
+                    raise
                 dict_out.update(dict_tmp)
         with open(f"{target}.json", "w") as fout:
             json.dump(dict_out, fout, indent=2, ensure_ascii=False)
