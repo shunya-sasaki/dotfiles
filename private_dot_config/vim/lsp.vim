@@ -104,19 +104,6 @@ let lspServers = [
     \    path: 'rust-analyzer',
     \  },
     \ #{
-    \    name: 'dprint',
-    \    filetype: ['markdown'],
-    \    path: 'dprint',
-    \    args: ['lsp'],
-    \    workspaceConfig: #{
-    \      useTabs: v:false,
-    \      markdown: #{
-    \        newLineKind: "lf",
-    \        textWrap: "maintain"
-    \      }
-    \    }
-    \  },
-    \ #{
     \    name: 'clangd',
     \    filetype: ['c', 'cpp'],
     \    path: 'clangd',
@@ -144,12 +131,22 @@ let lspServers = [
     \    }
     \ },
     \ #{
-    \    name: 'biome',
-    \    filetype: ['typescript', 'javascript',
+    \    name: 'oxfmt',
+    \    filetype: ['markdown',
+    \               'typescript', 'javascript',
     \               'typescriptreact', 'javascriptreact',
     \               'json', 'jsonc'],
-    \    path: 'biome',
-    \    args: ['lsp-proxy']
+    \    path: 'oxfmt',
+    \    args: ['--lsp']
+    \ },
+    \ #{
+    \    name: 'oxlint',
+    \    filetype: ['markdown',
+    \               'typescript', 'javascript',
+    \               'typescriptreact', 'javascriptreact',
+    \               'json', 'jsonc'],
+    \    path: 'oxlint',
+    \    args: ['--lsp']
     \ },
     \ #{
     \    name: 'vtsls',
