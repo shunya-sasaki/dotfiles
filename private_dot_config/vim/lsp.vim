@@ -135,16 +135,16 @@ let lspServers = [
     \    filetype: ['markdown',
     \               'typescript', 'javascript',
     \               'typescriptreact', 'javascriptreact',
-    \               'json', 'jsonc'],
+    \               'json', 'jsonc', 'yaml', 'toml'],
     \    path: 'oxfmt',
     \    args: ['--lsp']
     \ },
     \ #{
     \    name: 'oxlint',
-    \    filetype: ['markdown',
+    \    filetype: [
     \               'typescript', 'javascript',
     \               'typescriptreact', 'javascriptreact',
-    \               'json', 'jsonc'],
+    \              ],
     \    path: 'oxlint',
     \    args: ['--lsp']
     \ },
@@ -165,12 +165,6 @@ let lspServers = [
     \    filetype: ['html', 'css', 'javascript'],
     \    path: 'vscode-html-language-server',
     \    args: ['--stdio']
-    \ },
-    \ #{
-    \    name: 'taplo',
-    \    filetype: ['toml'],
-    \    path: 'taplo',
-    \    args: ['lsp', 'stdio'],
     \ },
     \ #{
     \    name: 'nginx-language-server',
