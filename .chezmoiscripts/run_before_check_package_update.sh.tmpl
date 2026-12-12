@@ -1,9 +1,6 @@
 {{- if (or (eq .chezmoi.os "linux") (eq .chezmoi.os "darwin")) -}}
 {{- $profile := includeTemplate "profile" . | trim -}}
 
-{{- $cachedClaudeVersion := index . "claudeVersion" | default "" -}}
-{{- $cachedClaudeHash := index . "claudeHash" | default "" -}}
-
 {{- $cachedZedVersion := index . "zedVersion" | default "" -}}
 {{- $cachedZedHash := index . "zedHash" | default "" -}}
 
@@ -14,16 +11,6 @@
 {{- $cachedOllamaHash := index . "ollamaHash" | default "" -}}
 
 #!/bin/sh
-claude_version="{{- includeTemplate "claude-version" . -}}"
-if [ "$claude_version" = "{{- $cachedClaudeVersion -}}" ] \
-    && [ -n "{{- $cachedClaudeHash -}}" ]; then
-    echo "Claude Code: up to date ($claude_version), using cached hash."
-    claude_hash="{{- $cachedClaudeHash -}}"
-else
-    echo "Claude Code: new version $claude_version, hash updated."
-    claude_hash="{{- includeTemplate "claude-hash" . -}}"
-fi
-
 zed_version="{{- includeTemplate "zed-version" . -}}"
 if [ "$zed_version" = "{{- $cachedZedVersion -}}" ] \
     && [ -n "{{- $cachedZedHash -}}" ]; then
@@ -65,8 +52,6 @@ command = "nvim"
 exclude = ["scripts"]
 [data]
 profile = "{{ $profile }}"
-claudeVersion = "$claude_version"
-claudeHash = "$claude_hash"
 zedVersion = "$zed_version"
 zedHash = "$zed_hash"
 miseVersion = "$mise_version"

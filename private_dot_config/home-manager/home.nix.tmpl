@@ -6,7 +6,7 @@ let
   loadAll = names: pkgs.lib.concatMap load names;
   packagesByProfile = {
     home =
-      loadAll [ "cli" "vcs" "lang" "lsp" "public-ai" "local-ai" "container" "gui" "fun" ]
+      loadAll [ "cli" "vcs" "lang" "lsp" "local-ai" "container" "gui" "fun" ]
       ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isDarwin (load "mac");
     raspberrypi = loadAll [ "cli" "vcs" ];
     default = loadAll [ "cli" "vcs" "lang" "lsp" "local-ai" "fun" ];
