@@ -9,7 +9,7 @@ augroup TransparentBG
     autocmd ColorScheme * highlight SignColumn ctermbg=NONE guibg=NONE
     autocmd ColorScheme * highlight! link SpecialKey Comment
 augroup END
-colorscheme everforest
+colorscheme sonokai
 set fillchars+=eob:\ 
 let g:rehash256 = 1
 let g:tokyonight_transparent_background = 1

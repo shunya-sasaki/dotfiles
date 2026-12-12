@@ -1,4 +1,11 @@
 set mouse=a
+" packages ------------------------------------------------------------------
+packadd! comment
+packadd! editexisting
+packadd! helpcurwin
+packadd! helptoc
+packadd! nohlsearch
+packadd! hlyank
 " window visual -------------------------------------------------------------
 set number
 set nowrap
@@ -19,7 +26,6 @@ set matchtime=1
 set pumheight=10
 set laststatus=2
 set splitbelow
-set completeopt=menuone,noinsert
 set pumopt=opacity:80
 set backspace=indent,eol,start
 set completeopt=menuone,noselect,noinsert
@@ -47,7 +53,7 @@ set hlsearch
 " syntax ---------------------------------------------------------------------
 let g:markdown_fenced_languages = [
             \ 'html', 'css', 'js=javascript', 'ts=typescript',
-            \ 'jsx=favascriptreact', 'tsx=typescriptreact',
+            \ 'jsx=javascriptreact', 'tsx=typescriptreact',
             \ 'json', 'jsonc', 'yaml', 'toml',
             \ 'python', 'py=python', 'rust', 'c', 'cpp', 'c++=cpp',
             \ 'lua', 'vim', 'sh', 'bash=sh', 'zsh', 'ps1=ps', 'powershell=ps1',
