@@ -1,8 +1,6 @@
 { pkgs }:
 
 with pkgs; [
-  antigravity
   claude-code
-  codex
   github-copilot-cli
 ]

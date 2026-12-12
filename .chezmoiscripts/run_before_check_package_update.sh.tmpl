@@ -4,20 +4,11 @@
 {{- $cachedClaudeVersion := index . "claudeVersion" | default "" -}}
 {{- $cachedClaudeHash := index . "claudeHash" | default "" -}}
 
-{{- $cachedCopilotVersion := index . "copilotVersion" | default "" -}}
-{{- $cachedCopilotHash := index . "copilotHash" | default "" -}}
-
-{{- $cachedCodexVersion := index . "codexVersion" | default "" -}}
-{{- $cachedCodexHash := index . "codexHash" | default "" -}}
-
 {{- $cachedZedVersion := index . "zedVersion" | default "" -}}
 {{- $cachedZedHash := index . "zedHash" | default "" -}}
 
 {{- $cachedMiseVersion := index . "miseVersion" | default "" -}}
 {{- $cachedMiseHash := index . "miseHash" | default "" -}}
-
-{{- $cachedAntigravityVersion := index . "antigravityVersion" | default "" -}}
-{{- $cachedAntigravityHash := index . "antigravityHash" | default "" -}}
 
 {{- $cachedOllamaVersion := index . "ollamaVersion" | default "" -}}
 {{- $cachedOllamaHash := index . "ollamaHash" | default "" -}}
@@ -31,26 +22,6 @@ if [ "$claude_version" = "{{- $cachedClaudeVersion -}}" ] \
 else
     echo "Claude Code: new version $claude_version, hash updated."
     claude_hash="{{- includeTemplate "claude-hash" . -}}"
-fi
-
-copilot_version="{{- includeTemplate "copilot-version" . -}}"
-if [ "$copilot_version" = "{{- $cachedCopilotVersion -}}" ] \
-    && [ -n "{{- $cachedCopilotHash -}}" ]; then
-    echo "GitHub Copilot: up to date ($copilot_version), using cached hash."
-    copilot_hash="{{- $cachedCopilotHash -}}"
-else
-    echo "GitHub Copilot: new version $copilot_version, hash updated."
-    copilot_hash="{{- includeTemplate "copilot-hash" . -}}"
-fi
-
-codex_version="{{- includeTemplate "codex-version" . -}}"
-if [ "$codex_version" = "{{- $cachedCodexVersion -}}" ] \
-    && [ -n "{{- $cachedCodexHash -}}" ]; then
-    echo "Codex: up to date ($codex_version), using cached hash."
-    codex_hash="{{- $cachedCodexHash -}}"
-else
-    echo "Codex: new version $codex_version, hash updated."
-    codex_hash="{{- includeTemplate "codex-hash" . -}}"
 fi
 
 zed_version="{{- includeTemplate "zed-version" . -}}"
@@ -71,16 +42,6 @@ if [ "$mise_version" = "{{- $cachedMiseVersion -}}" ] \
 else
     echo "mise: new version $mise_version, hash updated."
     mise_hash="{{- includeTemplate "mise-hash" . -}}"
-fi
-
-antigravity_version="{{- includeTemplate "antigravity-version" . -}}"
-if [ "$antigravity_version" = "{{- $cachedAntigravityVersion -}}" ] \
-    && [ -n "{{- $cachedAntigravityHash -}}" ]; then
-    echo "Antigravity: up to date ($antigravity_version), using cached hash."
-    antigravity_hash="{{- $cachedAntigravityHash -}}"
-else
-    echo "Antigravity: new version $antigravity_version, hash updated."
-    antigravity_hash="{{- includeTemplate "antigravity-hash" . -}}"
 fi
 
 ollama_version="{{- includeTemplate "ollama-version" . -}}"
@@ -106,16 +67,10 @@ exclude = ["scripts"]
 profile = "{{ $profile }}"
 claudeVersion = "$claude_version"
 claudeHash = "$claude_hash"
-copilotVersion = "$copilot_version"
-copilotHash = "$copilot_hash"
-codexVersion = "$codex_version"
-codexHash = "$codex_hash"
 zedVersion = "$zed_version"
 zedHash = "$zed_hash"
 miseVersion = "$mise_version"
 miseHash = "$mise_hash"
-antigravityVersion = "$antigravity_version"
-antigravityHash = "$antigravity_hash"
 ollamaVersion = "$ollama_version"
 ollamaHash = "$ollama_hash"
 EOF
