@@ -16,10 +16,13 @@
       url = "github:nix-darwin/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-homebrew = {
+        url = "github:zhaofengli/nix-homebrew";
+    };
   };
 
   outputs =
-    inputs@{ nixpkgs, home-manager, nix-darwin, ... }:
+    inputs@{ nixpkgs, home-manager, nix-darwin, nix-homebrew, ... }:
     let
       username = "{{ .chezmoi.username }}";
       hostname = "{{ .chezmoi.hostname }}";
@@ -59,6 +62,11 @@
             home-manager.useUserPackages = true;
             home-manager.backupFileExtension = "hm-bak";
             home-manager.users.${username} = import ./home.nix;
+          }
+          nix-homebrew.darwinModules.nix-homebrew {
+              nix-homebrew.enable = true;
+              nix-homebrew.enableRosetta = false;
+              nix-homebrew.user = "{{ .chezmoi.username }}";
           }
         ];
       };

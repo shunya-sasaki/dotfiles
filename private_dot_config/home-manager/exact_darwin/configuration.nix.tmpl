@@ -30,6 +30,48 @@ in
   # Distinct from home-manager.users.<u>.programs.zsh.
   programs.zsh.enable = true;
 
+  # Requires Homebrew to be installed beforehand.
+  homebrew = {
+    enable = true;
+    # Adds `brew shellenv` to /etc/zshrc.
+    enableZshIntegration = true;
+    onActivation = {
+      autoUpdate = false;
+      upgrade = false;
+      # Remove formulae/casks not declared here.
+      cleanup = "none"; # zap
+    };
+    taps = [ ];
+    brews = ["mas" ];
+    casks = [
+      "google-gemini"
+      "google-drive"
+      "logi-options+"
+      "chatgpt"
+    ];
+    masApps = { 
+      "Bitwarden" = 1352778147;
+      "Developer" = 640199958;
+      "Dictionaries" = 1380563956;
+      "GarageBand" = 682658836;
+      "iMovie" = 408981434;
+      "Keynote" = 361285480;
+      "Kindle" = 302584613;
+      "LDOCE" = 316133247;
+      "LINE" = 539883307;
+      "Microsoft Excel" = 462058435;
+      "Microsoft OneNote" = 784801555;
+      "Microsoft PowerPoint" = 462062816;
+      "Microsoft Word" = 462054704;
+      "Numbers" = 361304891;
+      "OneDrive" = 823766827;
+      "Pages" = 361309726;
+      "Prime Video" = 545519333;
+      "Windows App" = 1295203466;
+      "Xcode" = 497799835;
+    };
+  };
+
   security.pam.services.sudo_local.touchIdAuth = true;
 
   system.defaults = {
