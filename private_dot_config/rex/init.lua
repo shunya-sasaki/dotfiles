@@ -76,6 +76,7 @@ rex.bind("ctrl+b>shift+q", "client.window.close")
 
 -------------------------------------------------------------------------------
 -- Lazygit
+-------------------------------------------------------------------------------
 
 rex.action({
 	name = "lazygit",
@@ -83,20 +84,26 @@ rex.action({
 	run = function(ctx)
 		local cwd = os.getenv("HOME")
 		if ctx and ctx.block_id then
-			local proc = rex.call("com.superlogical.terminal.process", { block_id = ctx.block_id })
+			local proc = rex.block.call("com.superlogical.terminal", "process", { block_id = ctx.block_id })
 			if proc and proc.foreground and proc.foreground.cwd then
 				cwd = proc.foreground.cwd
 			end
 		end
 
 		local _, err = rex.session.new_layer({
-			bounds = { 0.05, 0.05, 0.9, 0.9 }, -- x, y, width, height（ウィンドウに対する比率）
+			bounds = { 0.05, 0.05, 0.9, 0.9 },
 			focus = true,
 			layout = rex.layout.block({
 				flavor = "com.superlogical.terminal.shell",
 				options = {
 					cwd = cwd,
-					command = { "zsh", "-ic", "exec lazygit" },
+					command = {
+						"/usr/bin/env",
+						"XDG_CONFIG_HOME=" .. os.getenv("HOME") .. "/.config",
+						"zsh",
+						"-lc",
+						'export PATH="$HOME/.bin:$HOME/.local/bin:$HOME/.cargo/bin:/opt/homebrew/bin:$PATH"; exec lazygit',
+					},
 				},
 			}),
 		})
