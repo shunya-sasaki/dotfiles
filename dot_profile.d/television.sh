@@ -27,3 +27,22 @@ tv() {
   fi
   command tv "$@"
 }
+
+shell=${SHELL##*/}
+
+if command -v tv &> /dev/null; then
+    eval "$(tv init $shell)"
+    # zsh: run `cd`/`pushd` right after selecting a directory with Ctrl-T
+    if [ -n "$ZSH_VERSION" ]; then
+        _tv_smart_autocomplete_accept() {
+            local before=$BUFFER
+            _tv_smart_autocomplete
+            local -a words=(${(z)BUFFER})
+            if [[ $BUFFER != "$before" ]] && { [[ ${words[1]} == cd ]] || [[ ${words[1]} == pushd ]]; }; then
+                zle accept-line
+            fi
+        }
+        zle -N tv-smart-autocomplete _tv_smart_autocomplete_accept
+    fi
+fi
+
