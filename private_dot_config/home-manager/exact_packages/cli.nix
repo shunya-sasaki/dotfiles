@@ -14,6 +14,7 @@ with pkgs; [
   hyperfine
   imagemagick
   jq
+  lazydocker
   libsecret
   neovim
   poppler

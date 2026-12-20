@@ -10,6 +10,5 @@ with pkgs; [
   noto-fonts-color-emoji
   obsidian
   vscode
-  wezterm
   zed-editor
 ]
