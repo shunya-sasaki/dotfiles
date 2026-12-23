@@ -4,6 +4,7 @@ with pkgs; [
   bat
   bottom
   dust
+  emacs
   eza
   fastfetch
   fd
