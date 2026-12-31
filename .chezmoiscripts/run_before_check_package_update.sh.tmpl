@@ -1,9 +1,6 @@
 {{- if (or (eq .chezmoi.os "linux") (eq .chezmoi.os "darwin")) -}}
 {{- $profile := includeTemplate "profile" . | trim -}}
 
-{{- $cachedZedVersion := index . "zedVersion" | default "" -}}
-{{- $cachedZedHash := index . "zedHash" | default "" -}}
-
 {{- $cachedMiseVersion := index . "miseVersion" | default "" -}}
 {{- $cachedMiseHash := index . "miseHash" | default "" -}}
 
@@ -11,16 +8,6 @@
 {{- $cachedOllamaHash := index . "ollamaHash" | default "" -}}
 
 #!/bin/sh
-zed_version="{{- includeTemplate "zed-version" . -}}"
-if [ "$zed_version" = "{{- $cachedZedVersion -}}" ] \
-    && [ -n "{{- $cachedZedHash -}}" ]; then
-    echo "Zed: up to date ($zed_version), using cached hash."
-    zed_hash="{{- $cachedZedHash -}}"
-else
-    echo "Zed: new version $zed_version, hash updated."
-    zed_hash="{{- includeTemplate "zed-hash" . -}}"
-fi
-
 mise_version="{{- includeTemplate "mise-version" . -}}"
 if [ "$mise_version" = "{{- $cachedMiseVersion -}}" ] \
     && [ -n "{{- $cachedMiseHash -}}" ]; then
@@ -52,8 +39,6 @@ command = "nvim"
 exclude = ["scripts"]
 [data]
 profile = "{{ $profile }}"
-zedVersion = "$zed_version"
-zedHash = "$zed_hash"
 miseVersion = "$mise_version"
 miseHash = "$mise_hash"
 ollamaVersion = "$ollama_version"
