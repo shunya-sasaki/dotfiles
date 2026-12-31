@@ -5,7 +5,6 @@ with pkgs; [
   gcc
   lldb
   mdbook
-  rustlings
   mdbook-mermaid
   mise
   rustup
