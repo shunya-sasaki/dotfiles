@@ -18,3 +18,6 @@
 (require 'init-lsp)
 (require 'init-completion)
 (require 'init-git)
+(require 'init-org)
+(require 'init-keybind)
+(require 'init-vterm)
