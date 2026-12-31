@@ -49,6 +49,13 @@ rex.bind("ctrl+a>ctrl+r", "client.mode.enter", { name = "repeat" })
 rex.bind("repeat/enter", "client.mode.exit")
 rex.bind("repeat/escape", "client.mode.exit")
 
+-- Remove all key sequences starting with ctrl+b> so Ctrl+b goes straight to Emacs
+for _, b in ipairs(rex.bindings()) do
+  if b.key:find("ctrl+b>", 1, true) == 1 then
+    rex.unbind(b)
+  end
+end
+
 -------------------------------------------------------------------------------
 -- Lazygit
 -------------------------------------------------------------------------------
