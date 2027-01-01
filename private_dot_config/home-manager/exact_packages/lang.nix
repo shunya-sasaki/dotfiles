@@ -1,8 +1,10 @@
 { pkgs }:
 
 with pkgs; [
+  cmake
   dotnet-sdk_10
   gcc
+  glibtool
   lldb
   mdbook
   mdbook-mermaid
