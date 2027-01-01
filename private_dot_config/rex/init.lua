@@ -34,6 +34,8 @@ rex.bind("ctrl+a>q", "pane.close")
 rex.bind("ctrl+a>z", "pane.zoom")
 rex.bind("ctrl+a>b", "client.sidebar.toggle")
 
+rex.bind("ctrl+a>v", "pane.copy_mode.enter")
+
 -- Herdr's resize mode
 rex.mode("resize", { exclusive = true })
 rex.bind("resize/enter", "client.mode.exit")
@@ -51,9 +53,9 @@ rex.bind("repeat/escape", "client.mode.exit")
 
 -- Remove all key sequences starting with ctrl+b> so Ctrl+b goes straight to Emacs
 for _, b in ipairs(rex.bindings()) do
-  if b.key:find("ctrl+b>", 1, true) == 1 then
-    rex.unbind(b)
-  end
+	if b.key:find("ctrl+b>", 1, true) == 1 then
+		rex.unbind(b)
+	end
 end
 
 -------------------------------------------------------------------------------
@@ -61,38 +63,38 @@ end
 -------------------------------------------------------------------------------
 
 rex.action({
-  name = "lazygit",
-  title = "Open Lazygit",
-  run = function(ctx)
-    local cwd = os.getenv("HOME")
-    if ctx and ctx.block_id then
-      local proc = rex.block.call("com.superlogical.terminal", "process", { block_id = ctx.block_id })
-      if proc and proc.foreground and proc.foreground.cwd then
-        cwd = proc.foreground.cwd
-      end
-    end
+	name = "lazygit",
+	title = "Open Lazygit",
+	run = function(ctx)
+		local cwd = os.getenv("HOME")
+		if ctx and ctx.block_id then
+			local proc = rex.block.call("com.superlogical.terminal", "process", { block_id = ctx.block_id })
+			if proc and proc.foreground and proc.foreground.cwd then
+				cwd = proc.foreground.cwd
+			end
+		end
 
-    local _, err = rex.session.new_layer({
-      bounds = { 0.05, 0.05, 0.9, 0.9 },
-      focus = true,
-      layout = rex.layout.block({
-        flavor = "com.superlogical.terminal.shell",
-        options = {
-          cwd = cwd,
-          command = {
-            "/usr/bin/env",
-            "XDG_CONFIG_HOME=" .. os.getenv("HOME") .. "/.config",
-            "zsh",
-            "-lc",
-            'export PATH="$HOME/.bin:$HOME/.local/bin:$HOME/.cargo/bin:/opt/homebrew/bin:$PATH"; exec lazygit',
-          },
-        },
-      }),
-    })
-    if err ~= nil then
-      error(err, 0)
-    end
-  end,
+		local _, err = rex.session.new_layer({
+			bounds = { 0.05, 0.05, 0.9, 0.9 },
+			focus = true,
+			layout = rex.layout.block({
+				flavor = "com.superlogical.terminal.shell",
+				options = {
+					cwd = cwd,
+					command = {
+						"/usr/bin/env",
+						"XDG_CONFIG_HOME=" .. os.getenv("HOME") .. "/.config",
+						"zsh",
+						"-lc",
+						'export PATH="$HOME/.bin:$HOME/.local/bin:$HOME/.cargo/bin:/opt/homebrew/bin:$PATH"; exec lazygit',
+					},
+				},
+			}),
+		})
+		if err ~= nil then
+			error(err, 0)
+		end
+	end,
 })
 
 rex.bind("ctrl+a>g", "lazygit")
