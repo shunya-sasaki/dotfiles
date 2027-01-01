@@ -21,4 +21,5 @@
 (require 'init-git)
 (require 'init-org)
 (require 'init-keybind)
+(require 'init-kitty)
 (require 'init-vterm)
