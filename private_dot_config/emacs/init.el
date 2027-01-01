@@ -12,6 +12,7 @@
 ;;; Add custom module directory to load-path
 (add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
 
+(require 'init-shell)
 (require 'init-ui)
 (require 'init-editing)
 (require 'init-dired)
