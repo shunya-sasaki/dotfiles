@@ -101,4 +101,23 @@
 (with-eval-after-load 'org
   (add-hook 'org-babel-after-execute-hook #'org-link-preview-refresh))
 
+(defun my/org-hide-block-escape-comma (limit)
+  (let (found)
+    (while (and (not found)
+                (re-search-forward "^[ \t]*\\(,\\),*\\(?:\\*\\|#\\+\\)" limit t))
+      (when (save-match-data
+              (org-in-block-p '("src" "example")))
+        (setq found t)))
+    found))
+
+(with-eval-after-load 'org
+  (add-hook 'org-mode-hook
+            (lambda ()
+              (add-to-list 'font-lock-extra-managed-props 'display)
+              (font-lock-add-keywords
+               nil
+               '((my/org-hide-block-escape-comma
+                  (1 '(face nil display "") t)))
+               'append))))
+
 (provide 'init-org)
