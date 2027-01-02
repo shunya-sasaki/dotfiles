@@ -7,9 +7,10 @@
  ;; If there is more than one, they won't work right.
  '(org-src-content-indentation 0 nil nil "Customized with use-package org")
  '(package-selected-packages
-   '(calfw calfw-org consult ghostel kitty-graphics magit marginalia
-           markdown-mode nerd-icons-completion nerd-icons-dired
-           orderless org-appear org-modern vertico vterm))
+   '(calfw calfw-org consult doom-modeline ghostel kitty-graphics magit
+           marginalia markdown-mode nerd-icons-completion
+           nerd-icons-dired orderless org-appear org-modern vertico
+           vterm))
  '(package-vc-selected-packages
    '((kitty-graphics :url
                      "https://github.com/cashmeredev/kitty-graphics.el"))))

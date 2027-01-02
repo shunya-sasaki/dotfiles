@@ -22,4 +22,5 @@
 (require 'init-org)
 (require 'init-keybind)
 (require 'init-kitty)
+(require 'init-modeline)
 (require 'init-ghostel)
