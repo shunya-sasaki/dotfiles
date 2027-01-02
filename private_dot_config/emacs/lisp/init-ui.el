@@ -26,10 +26,8 @@
 ;;; GUI
 (when (display-graphic-p)
   (set-face-attribute 'default nil
-                      :family "Moralerspace Neon HW"
+                      :family "Maple Mono NF"
                       :height 120)
-  (set-fontset-font t 'emoji (font-spec :family "Apple Color Emoji") nil 'prepend)
-  (set-fontset-font t 'symbol (font-spec :family "Apple Symbols") nil 'append)
   (add-to-list 'default-frame-alist '(alpha . (80 . 60)))
   (set-frame-parameter nil 'alpha '(80 . 60)))
 

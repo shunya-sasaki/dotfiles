@@ -22,4 +22,4 @@
 (require 'init-org)
 (require 'init-keybind)
 (require 'init-kitty)
-(require 'init-vterm)
+(require 'init-ghostel)
